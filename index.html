@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>말씀 뽑기</title>
+  <style>
+    body {
+      font-family: "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      background: #f4f6f8;
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .box {
+      background: white;
+      padding: 40px;
+      border-radius: 16px;
+      text-align: center;
+      max-width: 600px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+    h1 {
+      margin-bottom: 30px;
+    }
+    #verse {
+      font-size: 22px;
+      line-height: 1.6;
+      margin: 30px 0;
+      min-height: 80px;
+    }
+    #source {
+      font-size: 16px;
+      color: #555;
+      margin-bottom: 20px;
+    }
+    button {
+      font-size: 18px;
+      padding: 12px 30px;
+      border: none;
+      border-radius: 30px;
+      background: #2f6fed;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #234fb5;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <h1>📖 오늘의 말씀</h1>
+    <div id="verse">버튼을 눌러 말씀을 뽑아보세요</div>
+    <div id="source"></div>
+    <button onclick="drawVerse()">말씀 뽑기</button>
+  </div>
+
+  <script>
+    const verses = [
+      { text: "보라 내가 새 일을 행하리니 이제 나타낼 것이라", source: "이사야 43:19" },
+      { text: "두려워하지 말라 내가 너와 함께 함이라", source: "이사야 41:10" },
+      { text: "주께서 너를 지켜 모든 환난을 면하게 하시며", source: "시편 121:7" },
+      { text: "내가 곧 길이요 진리요 생명이라", source: "요한복음 14:6" },
+      { text: "보라 내가 속히 오리니", source: "요한계시록 22:12" }
+    ];
+
+    function drawVerse() {
+      const randomIndex = Math.floor(Math.random() * verses.length);
+      document.getElementById("verse").innerText = verses[randomIndex].text;
+      document.getElementById("source").innerText = verses[randomIndex].source;
+    }
+  </script>
+
+</body>
+</html>
